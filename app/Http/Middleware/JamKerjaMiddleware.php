@@ -12,14 +12,18 @@ class JamKerjaMiddleware
     public function handle(Request $request, Closure $next)
     {
         $user = Auth::user();
-        $now = Carbon::now();
 
-        if ($user->role == 'Kasir') {
-            $start = Carbon::createFromTime(17, 0, 0); 
-            $end = Carbon::createFromTime(5, 0, 0); 
+        // $user->role adalah relasi (objek Role), bukan string.
+        // Sebelumnya `$user->role == 'Kasir'` tidak pernah cocok.
+        if ($user && $user->role?->name === 'Kasir') {
+            $now = Carbon::now();
 
-            // Cek apakah waktu sekarang di luar jam kerja
-            if ($now->greaterThan($start) && $now->lessThan($end)) {
+            // Jam kerja kasir: 17:00 s.d. 05:00 (lewat tengah malam).
+            // Di luar jam itu, tampilkan halaman jam-kerja.
+            $hour = $now->hour;
+            $inWorkingHours = $hour >= 17 || $hour < 5;
+
+            if (! $inWorkingHours) {
                 return response()->view('errors.jam-kerja');
             }
         }

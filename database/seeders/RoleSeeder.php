@@ -9,7 +9,9 @@ class RoleSeeder extends Seeder
     public function run()
     {
         DB::table('role')->insert([
-            ['name' => 'Admin'],
+            // Nama role harus sama persis dengan yang dipakai route,
+            // middleware, dan layout: 'Administrator', bukan 'Admin'.
+            ['name' => 'Administrator'],
             ['name' => 'Kasir'],
         ]);
     }
