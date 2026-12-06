@@ -16,7 +16,7 @@ class AkunKasirController extends Controller
         }
 
         $kasirs = User::whereHas('role', function ($query) {
-            $query->where('name', 'kasir');
+            $query->where('name', 'Kasir');
         })->get();
 
         return view('akunkasir', compact('kasirs'));
@@ -32,25 +32,28 @@ class AkunKasirController extends Controller
             'phone' => 'required',
             'address' => 'required',
         ]);
-    
+
         // Jika validasi berhasil, tambahkan akun
-        $role = Role::where('name', 'kasir')->first();
+        $role = Role::where('name', 'Kasir')->first();
         User::create([
             'name' => $request->name,
             'username' => $request->username,
-            'password' => bcrypt($request->password),
+            // Jangan bcrypt() di sini: cast 'hashed' di model User sudah
+            // meng-hash sekali. bcrypt() + cast = double-hash, kasir baru
+            // tidak akan bisa login.
+            'password' => $request->password,
             'phone' => $request->phone,
             'address' => $request->address,
             'role_id' => $role->id,
         ]);
-    
+
         return redirect()->route('akunkasir.index')->with('success', 'Akun kasir berhasil ditambahkan');
-    }    
+    }
 
     public function update(Request $request, $id)
     {
         $kasir = User::findOrFail($id);
-    
+
         // Validasi input lainnya
         $request->validate([
             'name' => 'required|string|max:255',
@@ -58,23 +61,23 @@ class AkunKasirController extends Controller
             'phone' => 'required|string|max:15',
             'address' => 'required|string|max:255',
         ]);
-    
+
         // Update data kasir tanpa mengubah password jika field password kosong
         $kasir->name = $request->name;
         $kasir->username = $request->username;
         $kasir->phone = $request->phone;
         $kasir->address = $request->address;
-    
-        // Hanya update password jika diisi
+
+        // Hanya update password jika diisi (cast 'hashed' yang meng-hash).
         if ($request->filled('password')) {
-            $kasir->password = bcrypt($request->password);
+            $kasir->password = $request->password;
         }
-    
+
         $kasir->save();
-    
+
         return redirect()->route('akunkasir.index')->with('success', 'Akun kasir berhasil diperbarui.');
     }
-    
+
 
     public function destroy($id)
     {

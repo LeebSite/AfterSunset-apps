@@ -2,43 +2,43 @@
 # 🌇 After Sunset.idn - Sistem Manajemen Angkringan UMKM
 
 ![Laravel](https://img.shields.io/badge/Built%20With-Laravel-red)
-![License](https://img.shields.io/github/license/yourusername/aftersunset)
+![License](https://img.shields.io/badge/license-MIT-blue)
 ![Status](https://img.shields.io/badge/status-active-success)
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Version](https://img.shields.io/badge/version-2.0.0-blue)
 
 **After Sunset** adalah sistem informasi berbasis web untuk membantu digitalisasi manajemen usaha Angkringan lokal, dikembangkan oleh tim [aftersunset.idn](https://aftersunset.idn). Sistem ini dibuat menggunakan Laravel Framework dan ditujukan untuk mendukung pelaku UMKM agar lebih modern, efisien, dan aman dalam mengelola usaha.
 
----  
+---
 
 ## 🚀 Fitur Utama
 
-✅ **Manajemen Produk**  
+✅ **Manajemen Produk**
 Kelola menu makanan & minuman dengan harga, kategori, dan stok.
 
-✅ **Pencatatan Transaksi**  
+✅ **Pencatatan Transaksi**
 Pencatatan penjualan secara real-time dengan detail pesanan dan metode pembayaran.
 
-✅ **Log Aktivitas Pengguna**  
+✅ **Log Aktivitas Pengguna**
 Sistem keamanan accountability dengan pencatatan log aktivitas lengkap (login, logout, gagal login, dll).
 
-✅ **Multi Role**  
-Role-based access untuk Admin, Karyawan, dan Member dengan fitur yang berbeda-beda.
+✅ **Multi Role**
+Role-based access untuk Administrator, Kasir, dan Member dengan fitur yang berbeda-beda.
 
-✅ **Autentikasi & Keamanan**  
+✅ **Autentikasi & Keamanan**
 Dilengkapi sistem pemblokiran sementara saat login gagal berulang dan pencatatan IP.
 
-✅ **Statistik Usaha**  
+✅ **Statistik Usaha**
 Tampilan statistik transaksi dan aktivitas untuk pemilik usaha.
 
-✅ **Responsive UI**  
+✅ **Responsive UI**
 Antarmuka modern, responsif, dan ramah pengguna.
 
 ---
 
 ## 🛠️ Teknologi yang Digunakan
 
-- Laravel 10.x
-- PHP 8.x
+- Laravel 13.x
+- PHP 8.3+ (disarankan 8.4/8.5)
 - MySQL / MariaDB
 - Tailwind CSS / Blade
 - Chart.js (opsional untuk statistik)
@@ -75,7 +75,7 @@ Sistem ini mencatat **log aktivitas pengguna** untuk keperluan audit dan investi
 - Blokir otomatis setelah gagal login beberapa kali
 - Informasi yang dicatat: ID user, IP address, browser, URL asal
 
-Disimpan dalam file `log.txt` dan tabel database `activity_logs`.
+Disimpan dalam file `log.txt` dan tabel database `activity_logs`. Password tidak pernah dicatat di log.
 
 ---
 
@@ -83,14 +83,14 @@ Disimpan dalam file `log.txt` dan tabel database `activity_logs`.
 
 1. **Clone repository**
    ```bash
-   git clone https://github.com/yourusername/aftersunset.git
-   cd aftersunset
+   git clone https://github.com/LeebSite/AfterSunset-apps.git
+   cd AfterSunset-apps
    ```
 
 2. **Install dependencies**
    ```bash
    composer install
-   npm install && npm run dev
+   npm install && npm run build
    ```
 
 3. **Salin file `.env` dan konfigurasi**
@@ -125,7 +125,7 @@ Disimpan dalam file `log.txt` dan tabel database `activity_logs`.
 
 ## 📃 Lisensi
 
-Sistem ini dirilis di bawah [MIT License](LICENSE).
+Sistem ini dirilis di bawah MIT License.
 
 ---
 

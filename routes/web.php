@@ -13,7 +13,6 @@ use App\Http\Controllers\LogController;
 Route::get('/login', [LoginController::class, 'login'])->name('login');
 Route::post('/login', [LoginController::class, 'autentic']);
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
-Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
 
 // Route untuk lockscreen
 Route::get('/lockscreen', [LoginController::class, 'lockScreen'])->middleware('auth')->name('lockscreen');
@@ -30,10 +29,7 @@ Route::middleware(['auth', 'autolock', 'log.activity'])->group(function () {
     // Routes untuk administrator
     Route::middleware(['role:Administrator', 'autolock'])->group(function () {
         Route::get('/keuangan', [KeuanganController::class, 'index'])->name('keuangan.index');
-        Route::get('/keuangan', [KeuanganController::class, 'index'])->name('keuangan.index');
         Route::post('/keuangan/laporan', [KeuanganController::class, 'getLaporan'])->name('keuangan.laporan');
-        Route::get('/keuangan/laporan', [KeuanganController::class, 'getLaporan'])->name('keuangan.laporan');
-        Route::post('/keuangan/detail/{tanggal}', [KeuanganController::class, 'getDetail'])->name('keuangan.detail');
         Route::get('/keuangan/detail/{tanggal}', [KeuanganController::class, 'getDetail'])->name('keuangan.detail');
         Route::get('/keuangan/download', [KeuanganController::class, 'downloadPdf'])->name('keuangan.download');
         Route::resource('menu', MenuController::class);
@@ -50,5 +46,4 @@ Route::middleware(['auth', 'autolock', 'log.activity'])->group(function () {
     Route::middleware(['role:Administrator'])->group(function () {
         Route::get('/logs', [LogController::class, 'tampilLog'])->name('logs.tampil');
     });
-    Route::get('/reset-lockout', [LoginController::class, 'resetLockout'])->name('reset.lockout');
 });
