@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\AkunKasirController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PemesananController;
 use App\Http\Controllers\RiwayatController;
@@ -22,7 +23,7 @@ Route::post('/lockscreen/submit', [LoginController::class, 'unlockScreen'])->nam
 Route::get('/jam-kerja', function () { return view('errors.jam-kerja'); })->name('jam-kerja');
 
 Route::middleware(['auth', 'autolock', 'log.activity'])->group(function () {
-    Route::get('/beranda', function () { return view('beranda'); })->name('beranda');
+    Route::get('/beranda', [DashboardController::class, 'index'])->name('beranda');
     Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat.index');
     Route::get('/riwayat/search', [RiwayatController::class, 'search'])->name('riwayat.search');
 
