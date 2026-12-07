@@ -18,6 +18,9 @@ Kelola menu makanan & minuman dengan harga, kategori, dan stok.
 ✅ **Pencatatan Transaksi**
 Pencatatan penjualan secara real-time dengan detail pesanan dan metode pembayaran.
 
+✅ **Dashboard Ringkasan Penjualan**
+Beranda (`/beranda`) menampilkan penjualan hari ini, transaksi hari ini, penjualan bulan ini, jumlah menu & kategori, menu terlaris (5 teratas), grafik penjualan 7 hari terakhir, dan 5 pesanan terbaru. Tautan di kartu menyesuaikan role: admin diarahkan ke Keuangan/Menu, kasir ke Riwayat/Pemesanan.
+
 ✅ **Log Aktivitas Pengguna**
 Sistem keamanan accountability dengan pencatatan log aktivitas lengkap (login, logout, gagal login, dll).
 
@@ -32,6 +35,18 @@ Tampilan statistik transaksi dan aktivitas untuk pemilik usaha.
 
 ✅ **Responsive UI**
 Antarmuka modern, responsif, dan ramah pengguna.
+
+---
+
+## 📊 Dashboard Beranda
+
+Halaman `/beranda` dikelola `DashboardController` (`app/Http/Controllers/DashboardController.php`):
+
+- **Penjualan hari ini & bulan ini** — penghasilan dihitung dari `SUM(detail_pesanan.harga_total)`, bukan dari uang dibayar (uang dibayar termasuk kembalian, jadi bukan penghasilan). Rumus yang sama dipakai laporan Keuangan.
+- **Menu terlaris** — 5 menu dengan jumlah terjual terbanyak, beserta total penjualannya.
+- **Penjualan 7 hari terakhir** — grafik batang per hari; hari tanpa transaksi tampil 0.
+- **Pesanan terbaru** — 5 pesanan terakhir beserta isi dan totalnya.
+- Beranda hanya bisa dibuka setelah login; tamu dialihkan ke `/login` (diuji di `tests/Feature/DashboardTest.php`).
 
 ---
 
