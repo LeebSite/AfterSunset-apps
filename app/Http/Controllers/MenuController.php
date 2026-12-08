@@ -24,6 +24,7 @@ class MenuController extends Controller
             'harga' => 'required|numeric',
             'gambar' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             'kategori_id' => 'required|exists:kategori,id',
+            'tersedia' => 'sometimes|boolean',
         ]);
 
         $newName = '';
@@ -38,6 +39,7 @@ class MenuController extends Controller
             'harga' => $validatedData['harga'],
             'gambar' => 'storage/menu-images/' . $newName,
             'kategori_id' => $validatedData['kategori_id'],
+            'tersedia' => $request->boolean('tersedia', true),
         ]);
 
         return redirect()->route('menu.index')->with('success', 'Menu berhasil ditambahkan!');
@@ -51,6 +53,7 @@ class MenuController extends Controller
             'harga' => 'required|numeric',
             'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'kategori_id' => 'required|exists:kategori,id',
+            'tersedia' => 'sometimes|boolean',
         ]);
 
         if ($request->hasFile('gambar')) {
@@ -66,9 +69,22 @@ class MenuController extends Controller
             'nama' => $validated['nama'],
             'harga' => $validated['harga'],
             'kategori_id' => $validated['kategori_id'],
+            'tersedia' => $request->boolean('tersedia'),
         ]);
 
         return redirect()->route('menu.index')->with('success', 'Menu berhasil diperbarui!');
+    }
+
+    public function toggleTersedia($id)
+    {
+        $menu = Menu::findOrFail($id);
+        $menu->tersedia = ! $menu->tersedia;
+        $menu->save();
+
+        $status = $menu->tersedia ? 'tersedia' : 'habis';
+
+        return redirect()->route('menu.index')
+            ->with('success', "Menu {$menu->nama} sekarang {$status}.");
     }
 
     public function destroy($id)

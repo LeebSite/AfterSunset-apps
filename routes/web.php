@@ -34,6 +34,7 @@ Route::middleware(['auth', 'autolock', 'log.activity'])->group(function () {
         Route::get('/keuangan/detail/{tanggal}', [KeuanganController::class, 'getDetail'])->name('keuangan.detail');
         Route::get('/keuangan/download', [KeuanganController::class, 'downloadPdf'])->name('keuangan.download');
         Route::resource('menu', MenuController::class);
+        Route::post('/menu/{menu}/toggle-tersedia', [MenuController::class, 'toggleTersedia'])->name('menu.toggle-tersedia');
         Route::resource('akunkasir', AkunKasirController::class);
     });
 
