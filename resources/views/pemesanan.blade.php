@@ -9,16 +9,20 @@
             <div class="row">
                 @foreach($menu as $menu)
                     <div class="col-lg-3 col-md-4 col-6 mb-4">
-                        <div class="card h-100">
+                        <div class="card h-100" @if (!$menu->tersedia) style="opacity: .6;" @endif>
                             <img src="{{ asset($menu->gambar) }}" class="card-img-top" alt="{{ $menu->nama }}" style="height: 150px; object-fit: cover;">
                             <div class="card-body text-center">
                                 <h5 class="font-weight-bold small">{{ $menu->nama }}</h5>
                                 <p class="small">Rp {{ number_format($menu->harga, 0, ',', '.') }}</p>
-                                <div class="d-flex justify-content-center">
-                                    <button class="btn btn-sm btn-secondary" onclick="updateQuantity('{{ $menu->id }}', '{{ $menu->nama }}', '{{ $menu->harga }}', -1)">-</button>
-                                    <input type="number" id="menu-{{ $menu->id }}" value="0" class="mx-2 text-center" style="width: 50px;" readonly>
-                                    <button class="btn btn-sm btn-secondary" onclick="updateQuantity('{{ $menu->id }}', '{{ $menu->nama }}', '{{ $menu->harga }}', 1)">+</button>
-                                </div>
+                                @if ($menu->tersedia)
+                                    <div class="d-flex justify-content-center">
+                                        <button class="btn btn-sm btn-secondary" onclick="updateQuantity('{{ $menu->id }}', '{{ $menu->nama }}', '{{ $menu->harga }}', -1)">-</button>
+                                        <input type="number" id="menu-{{ $menu->id }}" value="0" class="mx-2 text-center" style="width: 50px;" readonly>
+                                        <button class="btn btn-sm btn-secondary" onclick="updateQuantity('{{ $menu->id }}', '{{ $menu->nama }}', '{{ $menu->harga }}', 1)">+</button>
+                                    </div>
+                                @else
+                                    <span class="badge bg-danger">Habis</span>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -221,7 +225,7 @@
             successModal.show();
             resetForm();
         } else {
-            alert('Terjadi kesalahan saat memproses pesanan.');
+            alert(data.message || 'Terjadi kesalahan saat memproses pesanan.');
         }
     });
 
