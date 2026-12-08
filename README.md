@@ -4,7 +4,7 @@
 ![Laravel](https://img.shields.io/badge/Built%20With-Laravel-red)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Status](https://img.shields.io/badge/status-active-success)
-![Version](https://img.shields.io/badge/version-2.0.0-blue)
+![Version](https://img.shields.io/badge/version-2.5.0-blue)
 
 **After Sunset** adalah sistem informasi berbasis web untuk membantu digitalisasi manajemen usaha Angkringan lokal, dikembangkan oleh tim [aftersunset.idn](https://aftersunset.idn). Sistem ini dibuat menggunakan Laravel Framework dan ditujukan untuk mendukung pelaku UMKM agar lebih modern, efisien, dan aman dalam mengelola usaha.
 
@@ -59,6 +59,20 @@ Tabel `menu` punya kolom `tersedia` (boolean, default `true`, migrasi `2026_12_0
 
 - **Kelola Menu (admin)** — kolom Status menampilkan lencana Tersedia/Habis; tombol "Tandai Habis" / "Tandai Tersedia" (`POST /menu/{menu}/toggle-tersedia`, `MenuController::toggleTersedia`) membalik status. Checkbox Tersedia juga ada di form tambah dan ubah menu.
 - **Pemesanan (kasir)** — menu habis tampil dengan lencana Habis dan tombol tambah/kurang nonaktif. Kalau ada menu habis yang dipaksa masuk lewat request langsung, `PemesananController::store` menolaknya (422) dengan nama menu yang habis.
+
+---
+
+## 📦 Rilis 2.5.0
+
+Rilis 8 Desember 2026 — isi sejak versi 2.0.0:
+
+- **Upgrade Laravel 11 → 13 + PHP 8.3** dan 14 commit perbaikan bug/keamanan (password plaintext di log, double-hash password kasir, nama role, route duplikat, total Keuangan, jam kerja kasir).
+- **MenuSeeder prasmanan & angkringan** — 32 menu (17 makanan, 10 minuman, 5 camilan) dalam 3 kategori.
+- **LICENSE MIT** ditambahkan.
+- **Dashboard ringkasan penjualan** di beranda.
+- **Status ketersediaan menu** — admin bisa menandai menu Tersedia/Habis; menu habis tidak bisa dipesan.
+
+Catatan: uji runtime di laptop (PHP 8.3+, `composer update`, `migrate`, login admin/kasir, pemesanan, Keuangan, jam kerja, dashboard) masih perlu dilakukan.
 
 ---
 
