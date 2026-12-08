@@ -49,6 +49,16 @@ class PemesananController extends Controller
             return response()->json(['success' => false, 'message' => 'Ada menu yang tidak ditemukan.'], 422);
         }
 
+        // Menu yang sudah habis tidak boleh dipesan, meskipun client
+        // memaksa lewat request langsung (bukan lewat tombol di halaman).
+        $menuHabis = $menuItems->filter(fn ($menu) => ! $menu->tersedia);
+        if ($menuHabis->isNotEmpty()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Menu sudah habis: ' . $menuHabis->pluck('nama')->join(', ') . '.',
+            ], 422);
+        }
+
         // Total dihitung dari harga di database, BUKAN dari total_harga
         // kiriman client (bisa diubah di browser).
         $totalHarga = 0;

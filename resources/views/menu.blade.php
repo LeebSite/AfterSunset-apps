@@ -18,6 +18,7 @@
                 <th>Nama Menu</th>
                 <th>Kategori</th>
                 <th>Harga</th>
+                <th>Status</th>
                 <th>Aksi</th>   
             </tr>
         </thead>
@@ -30,6 +31,13 @@
                     <td>{{ $menu->kategori ? $menu->kategori->nama : 'Kategori tidak tersedia' }}</td>
                     <td>Rp {{ number_format($menu->harga, 0, ',', '.') }}</td>
                     <td>
+                        @if ($menu->tersedia)
+                            <span class="badge bg-success">Tersedia</span>
+                        @else
+                            <span class="badge bg-danger">Habis</span>
+                        @endif
+                    </td>
+                    <td>
                         <!-- Tombol Edit -->
                         <button type="button" class="btn btn-warning btn-sm" data-bs-toggle="modal" 
                             data-bs-target="#editMenuModal-{{ $menu->id }}">
@@ -41,6 +49,15 @@
                             data-bs-target="#deleteMenuModal-{{ $menu->id }}">
                             <i class="bi bi-trash"></i> Hapus
                         </button>
+
+                        <!-- Tombol Ubah Status Tersedia / Habis -->
+                        <form action="{{ route('menu.toggle-tersedia', $menu->id) }}" method="POST" class="d-inline">
+                            @csrf
+                            <button type="submit" class="btn btn-{{ $menu->tersedia ? 'secondary' : 'success' }} btn-sm">
+                                <i class="bi bi-{{ $menu->tersedia ? 'x-circle' : 'check-circle' }}"></i>
+                                {{ $menu->tersedia ? 'Tandai Habis' : 'Tandai Tersedia' }}
+                            </button>
+                        </form>
                     </td>
                 </tr>
 
@@ -78,6 +95,10 @@
                                                 </option>
                                             @endforeach
                                         </select>
+                                    </div>
+                                    <div class="mb-3 form-check">
+                                        <input type="checkbox" class="form-check-input" name="tersedia" id="tersedia" value="1" checked>
+                                        <label class="form-check-label" for="tersedia">Tersedia (bisa dipesan)</label>
                                     </div>
                                 </div>
                                 <div class="modal-footer">
@@ -124,6 +145,10 @@
                                             </option>
                                             @endforeach                                        
                                         </select>
+                                    </div>
+                                    <div class="mb-3 form-check">
+                                        <input type="checkbox" class="form-check-input" name="tersedia" value="1" @checked($menu->tersedia)>
+                                        <label class="form-check-label">Tersedia (bisa dipesan)</label>
                                     </div>
                                 </div>
                                 <div class="modal-footer">

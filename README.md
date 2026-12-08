@@ -18,6 +18,9 @@ Kelola menu makanan & minuman dengan harga, kategori, dan stok.
 ✅ **Pencatatan Transaksi**
 Pencatatan penjualan secara real-time dengan detail pesanan dan metode pembayaran.
 
+✅ **Status Ketersediaan Menu**
+Admin bisa menandai menu Tersedia atau Habis dari halaman Kelola Menu; menu yang habis tidak bisa dipesan kasir, dan penolakan juga ditegakkan di server saat pemesanan disimpan.
+
 ✅ **Dashboard Ringkasan Penjualan**
 Beranda (`/beranda`) menampilkan penjualan hari ini, transaksi hari ini, penjualan bulan ini, jumlah menu & kategori, menu terlaris (5 teratas), grafik penjualan 7 hari terakhir, dan 5 pesanan terbaru. Tautan di kartu menyesuaikan role: admin diarahkan ke Keuangan/Menu, kasir ke Riwayat/Pemesanan.
 
@@ -47,6 +50,15 @@ Halaman `/beranda` dikelola `DashboardController` (`app/Http/Controllers/Dashboa
 - **Penjualan 7 hari terakhir** — grafik batang per hari; hari tanpa transaksi tampil 0.
 - **Pesanan terbaru** — 5 pesanan terakhir beserta isi dan totalnya.
 - Beranda hanya bisa dibuka setelah login; tamu dialihkan ke `/login` (diuji di `tests/Feature/DashboardTest.php`).
+
+---
+
+## 🍽️ Status Ketersediaan Menu
+
+Tabel `menu` punya kolom `tersedia` (boolean, default `true`, migrasi `2026_12_08_000001_add_tersedia_to_menu_table`).
+
+- **Kelola Menu (admin)** — kolom Status menampilkan lencana Tersedia/Habis; tombol "Tandai Habis" / "Tandai Tersedia" (`POST /menu/{menu}/toggle-tersedia`, `MenuController::toggleTersedia`) membalik status. Checkbox Tersedia juga ada di form tambah dan ubah menu.
+- **Pemesanan (kasir)** — menu habis tampil dengan lencana Habis dan tombol tambah/kurang nonaktif. Kalau ada menu habis yang dipaksa masuk lewat request langsung, `PemesananController::store` menolaknya (422) dengan nama menu yang habis.
 
 ---
 
