@@ -10,6 +10,9 @@ use App\Http\Controllers\RiwayatController;
 use App\Http\Controllers\KeuanganController;
 use App\Http\Controllers\LogController;
 
+// Halaman utama diarahkan ke login
+Route::redirect('/', '/login');
+
 // Autentikasi Routes
 Route::get('/login', [LoginController::class, 'login'])->name('login');
 Route::post('/login', [LoginController::class, 'autentic']);
