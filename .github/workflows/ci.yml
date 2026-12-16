@@ -1,0 +1,41 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    name: Test dan smoke Laravel
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ":memory:"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: mbstring, xml, curl, zip, sqlite3, pdo_sqlite, gd, intl
+          coverage: none
+      - name: Install dependensi
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Siapkan environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+      - name: Test
+        run: php artisan test
+      - name: Smoke halaman utama
+        env:
+          DB_DATABASE: database/database.sqlite
+        run: |
+          touch database/database.sqlite
+          php artisan migrate --force --seed
+          php artisan serve --host=127.0.0.1 --port=8000 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/ > /dev/null; then echo "Halaman utama merespons"; exit 0; fi
+            sleep 2
+          done
+          echo "Halaman utama tidak merespons"; exit 1
